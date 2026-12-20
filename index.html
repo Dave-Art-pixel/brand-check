@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f33">
+  <title>品牌查重检索平台｜2024—2026 品牌策划竞赛</title>
+  <meta name="description" content="2024—2026年全国高校商业精英挑战赛品牌策划竞赛参赛作品查重检索平台，支持品牌、产品、学校、年份及品牌简介关键词搜索。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="site-wrap">
+    <header class="hero">
+      <div class="hero-orbit hero-orbit-a" aria-hidden="true"></div>
+      <div class="hero-orbit hero-orbit-b" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>2024—2026 · 全国高校商业精英挑战赛品牌策划竞赛</span>
+          </div>
+          <h1>品牌策划竞赛<br><em>查重检索平台</em></h1>
+          <p class="hero-lede">
+            输入品牌、产品、学校或年份，快速查找历年参赛作品。不只搜品牌名，简介里出现的关键词也能搜到。
+          </p>
+          <div class="hero-stats" aria-label="数据概览">
+            <div class="hero-stat">
+              <strong id="statRecords">9,079</strong>
+              <span>条参赛作品</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="statSchools">696</strong>
+              <span>所参赛院校</span>
+            </div>
+            <div class="hero-stat">
+              <strong id="statBrands">8,743</strong>
+              <span>个品牌 / 项目</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="index-card" aria-label="检索说明">
+          <div class="index-card-top">
+            <span>DATA INDEX</span>
+            <span class="index-card-dot"></span>
+            <span>2024—2026</span>
+          </div>
+          <div class="index-card-number">09,079</div>
+          <div class="index-card-caption">条作品记录，按学校首字母排序整理</div>
+          <div class="index-card-rule"></div>
+          <div class="index-card-example">
+            <div class="index-example-label">描述词也能检索</div>
+            <div class="index-example-query">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.3 4.3"></path></svg>
+              <span>米酒</span>
+            </div>
+            <div class="index-example-result">
+              <strong>伟伟冰酒酿</strong>
+              <span>品牌简介命中：米酒（醪糟/酒酿/甜酒）品牌</span>
+            </div>
+          </div>
+          <div class="index-card-foot">
+            <span>原始名单</span>
+            <span>198 页</span>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="search-panel" aria-label="查重检索">
+        <form id="searchForm" class="search-form" role="search">
+          <div class="search-heading">
+            <label for="searchInput">查品牌 / 查产品 / 查学校</label>
+            <span class="search-heading-note">支持多个关键词，用空格分隔</span>
+          </div>
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.4 4.4"></path>
+            </svg>
+            <input
+              id="searchInput"
+              name="q"
+              type="search"
+              autocomplete="off"
+              placeholder="例如：米酒、茶、宠物、养老、安徽大学……"
+              aria-describedby="searchNote"
+            >
+            <button type="button" id="clearBtn" class="clear-btn" aria-label="清空搜索关键词" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+            </button>
+            <button type="submit" class="search-btn">
+              搜索
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </form>
+
+        <div class="quick-row">
+          <span class="quick-label">试试</span>
+          <div class="quick-chips">
+            <button type="button" class="quick-chip" data-query="米酒">米酒</button>
+            <button type="button" class="quick-chip" data-query="酒酿">酒酿</button>
+            <button type="button" class="quick-chip" data-query="茶">茶</button>
+            <button type="button" class="quick-chip" data-query="咖啡">咖啡</button>
+            <button type="button" class="quick-chip" data-query="非遗">非遗</button>
+            <button type="button" class="quick-chip" data-query="宠物">宠物</button>
+            <button type="button" class="quick-chip" data-query="养老">养老</button>
+            <button type="button" class="quick-chip" data-query="安徽大学">安徽大学</button>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-block">
+            <span class="filter-label">参赛年份</span>
+            <div class="year-chips" id="yearFilter" role="group" aria-label="按参赛年份筛选">
+              <button type="button" class="year-chip is-active" data-year="all">全部 <span id="yearAllCount">9,079</span></button>
+              <button type="button" class="year-chip" data-year="2026">2026 <span>3,152</span></button>
+              <button type="button" class="year-chip" data-year="2025">2025 <span>3,354</span></button>
+              <button type="button" class="year-chip" data-year="2024">2024 <span>2,573</span></button>
+            </div>
+          </div>
+
+          <div class="filter-block filter-block-right">
+            <label class="filter-label" for="sortSelect">排序</label>
+            <div class="select-wrap">
+              <select id="sortSelect">
+                <option value="relevance">相关度优先</option>
+                <option value="yearDesc">年份从新到旧</option>
+                <option value="yearAsc">年份从旧到新</option>
+                <option value="school">学校 A—Z</option>
+              </select>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"></path></svg>
+            </div>
+            <div class="mode-switch" role="group" aria-label="结果显示方式">
+              <button type="button" class="mode-btn is-active" data-mode="group">按品牌</button>
+              <button type="button" class="mode-btn" data-mode="record">按记录</button>
+            </div>
+          </div>
+        </div>
+
+        <p id="searchNote" class="search-note">
+          <span class="note-dot"></span>
+          搜索范围：品牌名称、品牌简介、参赛作品、学校、年份、分类。简介中的同义产品词也会被检索，例如搜“米酒”可找到简介含米酒的“冰酒酿、醪糟、甜酒”品牌。
+        </p>
+      </section>
+
+      <section id="resultsSection" class="results-section" aria-label="检索结果">
+        <div class="results-toolbar">
+          <div id="resultsSummary" class="results-summary" aria-live="polite"></div>
+          <button type="button" id="exportBtn" class="export-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14"></path></svg>
+            导出当前结果
+          </button>
+        </div>
+
+        <div id="resultsList" class="results-list"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-mark">查</span>
+          <div>
+            <strong>品牌查重检索平台</strong>
+            <p>2024—2026 品牌策划竞赛 · 参赛作品查重名单检索</p>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="source/2024-2026年全国高校品牌策划竞赛参赛作品查重名单.pdf" target="_blank" rel="noopener">查看原始名单 PDF</a>
+          <a href="data/查重名单_整理版.csv" download>下载整理版 CSV</a>
+        </div>
+        <p class="footer-note">
+          品牌名称与简介由参赛作品名称及公开品牌信息整理，仅供查重检索参考；具体经营信息请以企业公开资料为准。原始数据共 9,079 条，按学校名称首字母 A—Z 排列。
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <noscript>
+    <div class="noscript">这个检索平台需要启用 JavaScript 才能使用，请在浏览器中启用后刷新页面。</div>
+  </noscript>
+
+  <script src="data/brand_index.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
